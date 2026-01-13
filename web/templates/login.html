@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Voter Login</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #0f172a;
+        color: white;
+      }
+      .box {
+        width: 300px;
+        margin: 120px auto;
+        padding: 20px;
+        background: #1e293b;
+        border-radius: 10px;
+      }
+      input,
+      button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+      }
+      button {
+        background: #22c55e;
+        border: none;
+        color: black;
+        font-weight: bold;
+      }
+      .end-btn {
+        background: #8b5cf6;
+        color: white;
+        border-radius: 8px;
+      }
+      .error {
+        color: #f87171;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h3>Voter Login</h3>
+
+      <!-- ✅ LOGIN FORM -->
+      <form method="post" action="/login">
+        <input name="username" placeholder="Voter ID" required />
+        <input
+          name="password"
+          type="password"
+          placeholder="Password"
+          required
+        />
+        <button type="submit">Login</button>
+      </form>
+
+      <hr />
+
+      <!-- ✅ END VOTING BUTTON -->
+      <form action="/end_voting" method="post">
+        <button class="end-btn">
+          End Voting & Run Quantum Simulation
+        </button>
+      </form>
+
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% endif %}
+    </div>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quantum Voting System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/static/style.css"/>
+  </head>
+
+  <body>
+    <p>
+      Logged in as <b>{{ user }}</b> |
+      <a href="/logout">Logout</a>
+    </p>
+
+    <div class="card">
+      <h1>🗳️ Quantum Voting System</h1>
+
+      <!-- FIX 1: numCandidates needed by JS -->
+      <input type="hidden" id="numCandidates" value="4" />
+
+      <p>Select your preferred candidate:</p>
+
+      <!-- FIX 2: no form submit reload -->
+      <div class="radio-group">
+        <label>
+          <input type="radio" name="candidate" value="0" />
+          Candidate 1
+        </label><br />
+
+        <label>
+          <input type="radio" name="candidate" value="1" />
+          Candidate 2
+        </label><br />
+
+        <label>
+          <input type="radio" name="candidate" value="2" />
+          Candidate 3
+        </label><br />
+
+        <label>
+          <input type="radio" name="candidate" value="3" />
+          Candidate 4
+        </label>
+      </div>
+
+      <!-- FIX 3: submitBtn id -->
+      <button id="submitBtn">Submit Vote</button>
+
+      <!-- FIX 4: result div expected by JS -->
+      <div id="result" class="message"></div>
+
+      <hr />
+
+      <!-- End voting -->
+      <form action="/end_voting" method="post">
+        <button class="end-btn">
+          End Voting & Run Quantum Verification
+        </button>
+      </form>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
